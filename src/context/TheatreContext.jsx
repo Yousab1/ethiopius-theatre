@@ -38,7 +38,7 @@ export function TheatreProvider({ children }) {
 
       if (pagesRes.status === 'fulfilled' && pagesRes.value.ok) {
         const pagesData = await pagesRes.value.json();
-        setPagesContent(pagesData || {});
+        setPagesContent(pagesData?.pages || pagesData || {});
       }
 
       if (msgRes.status === 'fulfilled' && msgRes.value.ok) {
