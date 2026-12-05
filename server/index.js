@@ -152,7 +152,13 @@ app.post('/api/upload', async (req, res) => {
   }
 });
 
-async function initDatabase() {
+async function const distDir = path.join(__dirname, '..', 'dist');
+app.use(express.static(distDir));
+app.get(/^\/(?!api|uploads).*/, (req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
+});
+
+initDatabase() {
   await runAsync(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -792,6 +798,12 @@ app.post('/api/upload', async (req, res) => {
     console.error('Upload error:', err);
     return res.status(500).json({ ok: false, message: '??? ??? ????? ??? ??????.' });
   }
+});
+
+const distDir = path.join(__dirname, '..', 'dist');
+app.use(express.static(distDir));
+app.get(/^\/(?!api|uploads).*/, (req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
 });
 
 initDatabase()
