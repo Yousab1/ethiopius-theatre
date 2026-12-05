@@ -1,4 +1,4 @@
-﻿import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 const API_URL = 'http://localhost:4000/api';
 const TOKEN_KEY = 'ethiopius_sql_token';
@@ -14,10 +14,10 @@ export function TheatreProvider({ children }) {
   const [pagesContent, setPagesContent] = useState({});
   const [messages, setMessages] = useState([]);
   const [schoolInfo, setSchoolInfo] = useState({
-    name: 'Ø¥Ø«ÙˆØ¨ÙŠÙˆØ³ â€” Ù…Ø¯Ø±Ø³Ø© Ø§Ù„Ù…Ø³Ø±Ø­',
-    tagline: 'Ø­ÙŠØ« ØªØªÙ†ÙØ³ Ø§Ù„Ø®Ø´Ø¨Ø© ÙˆØªÙØµØ§Øº Ø§Ù„Ø­ÙƒØ§ÙŠØ§Øª Ø¨Ø­Ø¶ÙˆØ± ÙƒØ§Ù…Ù„',
+    name: 'إثوبيوس — مدرسة المسرح',
+    tagline: 'حيث تتنفس الخشبة وتُصاغ الحكايات بحضور كامل',
     aboutText:
-      'Ø¥Ø«ÙˆØ¨ÙŠÙˆØ³ Ù…Ø¯Ø±Ø³Ø© Ù…Ø³Ø±Ø­ÙŠØ© Ù…ØªØ®ØµØµØ© ÙÙŠ Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ù…Ù…Ø«Ù„ ÙˆØ§Ù„Ù…Ø®Ø±Ø¬ ÙˆØµÙ†Ù‘Ø§Ø¹ Ø§Ù„Ø¹Ø±Ø¶ Ø§Ù„Ù…Ø³Ø±Ø­ÙŠØŒ ÙˆØªÙØªØ­ Ø£Ø¨ÙˆØ§Ø¨ Ø¹Ø±ÙˆØ¶Ù‡Ø§ Ù„Ù„Ø¬Ù…Ù‡ÙˆØ± Ø¨Ø­Ø¬Ø² Ù…Ù‚Ø§Ø¹Ø¯ Ù…Ø±Ù† Ù„ÙƒÙ„ Ù…Ø³Ø±Ø­ ÙˆØ¹Ø±Ø¶.'
+      'إثوبيوس مدرسة مسرحية متخصصة في إعداد الممثل والمخرج وصنّاع العرض المسرحي، وتفتح أبواب عروضها للجمهور بحجز مقاعد مرن لكل مسرح وعرض.',
   });
   const [serverError, setServerError] = useState('');
 
@@ -46,7 +46,7 @@ export function TheatreProvider({ children }) {
         setMessages(Array.isArray(msgData) ? msgData : []);
       }
     } catch {
-      setServerError('Ø³ÙŠØ±ÙØ± Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª SQLite (http://localhost:4000) ØºÙŠØ± Ø´ØºØ§Ù„ Ø­Ø§Ù„ÙŠÙ‹Ø§.');
+              setServerError('سيرفر قاعدة البيانات SQLite غير شغال حاليًا.');
     }
   }, []);
 
@@ -84,7 +84,7 @@ export function TheatreProvider({ children }) {
         setUsersList(data.users || []);
       }
     } catch {
-      // ØªØ¬Ø§Ù‡Ù„ Ø®Ø·Ø£ Ø§Ù„Ø¬Ù„Ø¨ Ø§Ù„Ù…Ø¤Ù‚Øª
+      // تجاهل خطأ الجلب المؤقت
     }
   }, []);
 
@@ -328,7 +328,7 @@ export function TheatreProvider({ children }) {
     });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data.error || 'ØªØ¹Ø°Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø±Ø³Ø§Ù„Ø©');
+      throw new Error(data.error || 'تعذر إرسال الرسالة');
     }
     setMessages((prev) => [data, ...prev]);
     return data;
