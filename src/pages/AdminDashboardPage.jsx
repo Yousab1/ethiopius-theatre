@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useTheatre } from '../context/TheatreContext';
 import SeatMap, { formatSeatLabel } from '../components/SeatMap';
 
@@ -274,7 +274,7 @@ export default function AdminDashboardPage() {
                 reader.onload = async () => {
                   try {
                     const token = localStorage.getItem('ethiopius_sql_token') || '';
-                    const res = await fetch('http://localhost:4000/api/upload', {
+                    const res = await fetch('/api/upload', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
                       body: JSON.stringify({ fileName: file.name, dataUrl: reader.result })
@@ -476,7 +476,7 @@ function ImageUploadField({ label = 'اختر صورة من الجهاز', onUpl
       });
 
       const token = localStorage.getItem('ethiopius_sql_token') || '';
-      const res = await fetch('http://localhost:4000/api/upload', {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -563,7 +563,7 @@ function CurrentProductionsManagerSection({ productions, setFeedback }) {
         reader.readAsDataURL(file);
       });
       const token = localStorage.getItem('ethiopius_sql_token') || '';
-      const res = await fetch('http://localhost:4000/api/upload', {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -589,7 +589,7 @@ function CurrentProductionsManagerSection({ productions, setFeedback }) {
     setSaving(true);
     try {
       const token = localStorage.getItem('ethiopius_sql_token') || '';
-      const res = await fetch(`http://localhost:4000/api/admin/productions/${current.id}`, {
+      const res = await fetch(`/api/admin/productions/${current.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -619,7 +619,7 @@ function CurrentProductionsManagerSection({ productions, setFeedback }) {
     setSaving(true);
     try {
       const token = localStorage.getItem('ethiopius_sql_token') || '';
-      const res = await fetch(`http://localhost:4000/api/admin/productions/${current.id}`, {
+      const res = await fetch(`/api/admin/productions/${current.id}`, {
         method: 'DELETE',
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {})
@@ -1010,7 +1010,7 @@ function PageEditorSection({ pagesContent, updatePageContent, setFeedback }) {
       });
       const token =
         localStorage.getItem('ethiopius_sql_token') || '';
-      const res = await fetch('http://localhost:4000/api/upload', {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
