@@ -259,6 +259,12 @@ async function initDatabase() {
         new Date().toISOString()
       ]
     );
+  } else if (process.env.ADMIN_PASSWORD) {
+    // لو ADMIN_PASSWORD متحدد، حدّث باسورد الأدمن الحالي بيه عند كل تشغيل
+    await runAsync(`UPDATE users SET password_hash = ? WHERE id = ?`, [
+      hashPassword(process.env.ADMIN_PASSWORD),
+      existingAdmin.id
+    ]);
   }
 
   const prodCount = await getAsync(`SELECT COUNT(*) AS cnt FROM productions`);
