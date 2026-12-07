@@ -912,6 +912,8 @@ app.use('/api', (req, res) => {
 });
 if (fs.existsSync(path.join(distDir, 'index.html'))) {
   app.use(express.static(distDir));
+  // ملفات public (الشعار وغيره) — webpack مش بينسخها لـ dist
+  app.use(express.static(path.join(__dirname, '..', 'public')));
   app.get('*', (req, res) => res.sendFile(path.join(distDir, 'index.html')));
 } else {
   console.warn('تنبيه: مجلد dist غير موجود. شغّل "npm run build" لتقديم الموقع من نفس السيرفر.');
@@ -941,3 +943,4 @@ initDatabase()
     console.error('Failed to initialise database:', err);
     process.exit(1);
   });
+  
